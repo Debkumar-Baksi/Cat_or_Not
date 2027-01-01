@@ -1,4 +1,5 @@
 import os
+
 folder_path = "dataset/train/not_cats"
 num_files_to_delete = 3326
 
