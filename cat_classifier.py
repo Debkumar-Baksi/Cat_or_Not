@@ -8,6 +8,7 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 import os
 from PIL import Image
 
+
 def clean_directory(directory):
     for root, _, files in os.walk(directory):
         for file in files:
@@ -18,37 +19,35 @@ def clean_directory(directory):
                 print(f"Removing invalid file: {path}")
                 os.remove(path)
 
+
 clean_directory("dataset/train")
 clean_directory("dataset/val")
 
 
-
-
 # Define a very simple CNN
-model = Sequential([
-    Conv2D(32, (3,3), activation='relu', input_shape=(64,64,3)),
-    MaxPooling2D(2,2),
-    Flatten(),
-    Dense(128, activation='relu'),
-    Dense(1, activation='sigmoid')  # binary classification: cat or not
-])
+model = Sequential(
+    [
+        Conv2D(32, (3, 3), activation="relu", input_shape=(64, 64, 3)),
+        MaxPooling2D(2, 2),
+        Flatten(),
+        Dense(128, activation="relu"),
+        Dense(1, activation="sigmoid"),  # binary classification: cat or not
+    ]
+)
 
-model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
 
 # Data preprocessing
-train_datagen = ImageDataGenerator(rescale=1./255)
+train_datagen = ImageDataGenerator(rescale=1.0 / 255)
 train_data = train_datagen.flow_from_directory(
-    'dataset/train',  # should have 'cats/' and 'not_cats/' folders
-    target_size=(64,64),
+    "dataset/train",  # should have 'cats/' and 'not_cats/' folders
+    target_size=(64, 64),
     batch_size=32,
-    class_mode='binary'
+    class_mode="binary",
 )
 
 val_data = train_datagen.flow_from_directory(
-    'dataset/val',
-    target_size=(64,64),
-    batch_size=32,
-    class_mode='binary'
+    "dataset/val", target_size=(64, 64), batch_size=32, class_mode="binary"
 )
 
 # Train
