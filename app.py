@@ -29,7 +29,7 @@ def index():
         # Predict
         result = model.predict(img_array)[0][0]
         prediction = "Cat 🐱" if result < 0.5 else "Not Cat ❌"
-        prob = model.predict(img_array)[0][0]
+        prob = result
         probability = f"{prob:.2f}"
         print(result)
 
